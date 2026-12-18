@@ -1726,14 +1726,14 @@ pyyaml = ["pyyaml"]
 
 [[package]]
 name = "tox"
-version = "4.69.0"
+version = "4.69.1"
 description = "tox is a generic virtualenv management and test command line tool"
 optional = false
 python-versions = ">=3.11"
 groups = ["tests"]
 files = [
-    {file = "tox-4.69.0-py3-none-any.whl", hash = "sha256:ed6e1d4b6518a0fe1cc2823db3371a453b0713c502cb6e5344f8ae40d3a3e87d"},
-    {file = "tox-4.69.0.tar.gz", hash = "sha256:b06f2f14fc662310a5c4c88fc853393bad3e4189b0cc870f299c81ea08756558"},
+    {file = "tox-4.69.1-py3-none-any.whl", hash = "sha256:0aa9cbc5418ec19d7e72fdfb17e0c3d752097c5c15d8cf7841b96733db9fb023"},
+    {file = "tox-4.69.1.tar.gz", hash = "sha256:06915b403ff4823a4e882f4e6d90cf1234215ad9d4a64439ee116a34785dfe8d"},
 ]
 
 [package.dependencies]

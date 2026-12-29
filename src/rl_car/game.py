@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 
 import arcade
-from shapely.geometry import LinearRing, LineString, MultiLineString, MultiPoint, Point
+from shapely.geometry import LinearRing, MultiLineString
 
 from rl_car.caching import get_hitbox_from_cache
 from rl_car.car import Player
@@ -24,6 +24,7 @@ from rl_car.config import (
     WINDOW_TITLE,
     WINDOW_WIDTH,
 )
+from rl_car.laser import nearest_laser_hit
 
 
 class MyGame(arcade.Window):
@@ -165,21 +166,12 @@ class MyGame(arcade.Window):
         )
 
         for start, stop in zip(laser_lines[::2], laser_lines[1::2], strict=False):
-            line = LineString((start, stop))
-            coord_x, coord_y = stop[0], stop[1]
-            colour = arcade.color.WHITE
-
-            if line.intersects(hitbox):
-                point = line.intersection(hitbox)
-
-                if isinstance(point, Point):
-                    coord_x, coord_y = point.x, point.y
-                elif isinstance(point, LineString):
-                    (coord_x, coord_y), *_ = point.coords
-                elif isinstance(point, MultiPoint):
-                    points = point.geoms
-                    coord_x, coord_y = points[0].x, points[0].y
-
+            hit = nearest_laser_hit(start, stop, hitbox)
+            if hit is None:
+                coord_x, coord_y = stop
+                colour = arcade.color.WHITE
+            else:
+                coord_x, coord_y = hit.x, hit.y
                 self.line_collision_points.append((coord_x, coord_y))
                 colour = arcade.color.GOLD
 

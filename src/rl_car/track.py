@@ -6,13 +6,14 @@ from typing import TYPE_CHECKING
 
 import arcade
 from PIL import Image
-from src.rl_car.config import (
+
+from rl_car.config import (
     WINDOW_HEIGHT,
     WINDOW_WIDTH,
 )
 
 if TYPE_CHECKING:
-    from src.rl_car.config import FilePath
+    from rl_car.config import FilePath
 
 
 def hitbox_from_image(image_path: FilePath, hit_box_detail: float = 4.5) -> arcade.PointList:
